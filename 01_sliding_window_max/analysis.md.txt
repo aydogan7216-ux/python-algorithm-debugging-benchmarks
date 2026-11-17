@@ -1,0 +1,12 @@
+# Root-Cause Analysis: Sliding Window Maximum
+
+## Defect Summary
+The initial implementation tracks a single scalar `current_max` across iterations without evicting elements that fall outside the `[i - k + 1, i]` window boundary.
+
+## Failure Mode
+When the maximum element exits the left side of the window on a strictly decreasing sequence (e.g., `[9, 8, 7, 6]`, `k = 2`), `current_max` retains the stale value `9` for all subsequent windows. Additionally, passing an empty list triggers a `ValueError` on `max(nums[:k])`.
+
+## Resolution & Complexity
+- Replaced scalar tracking with a **monotonic decreasing deque** storing indices.
+- **Time Complexity:** O(n) — each index is pushed and popped at most once.
+- **Space Complexity:** O(k) — deque holds at most k indices at any step.
